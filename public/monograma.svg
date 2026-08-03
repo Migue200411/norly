@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Monograma D’V">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9C6A1C" />
+      <stop offset="50%" stop-color="#D5A448" />
+      <stop offset="100%" stop-color="#F0D181" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="6" fill="#111A2E" />
+  <rect x="5.5" y="5.5" width="53" height="53" rx="3" fill="none" stroke="url(#oro)" stroke-width="1" />
+  <text
+    x="32"
+    y="43"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="30"
+    letter-spacing="0.5"
+    fill="url(#oro)"
+  >D’V</text>
+</svg>

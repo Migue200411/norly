@@ -1,0 +1,22 @@
+{
+  "name": "dvillegas-corporativo-law",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Boceto visual - Norly Villegas | D'Villegas Corporativo Law",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^7.0.0"
+  }
+}

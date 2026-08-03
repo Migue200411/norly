@@ -1,0 +1,5 @@
+node_modules
+dist
+ssr-out
+.DS_Store
+*.local

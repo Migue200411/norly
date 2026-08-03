@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" aria-hidden="true">
+  <g fill="none" stroke="#D5A448" stroke-width="1.2" opacity="0.5">
+    <rect x="40" y="40" width="440" height="440" rx="10" />
+    <rect x="72" y="72" width="376" height="376" rx="6" opacity="0.55" />
+    <text
+      x="260"
+      y="340"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="230"
+      letter-spacing="4"
+      stroke-width="1.4"
+    >D’V</text>
+  </g>
+</svg>

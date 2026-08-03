@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   D’VILLEGAS CORPORATIVO LAW — Sistema de diseño
+   Tokens de color, tipografía y espaciado.
+   Modificar aquí cambia toda la página.
+   ============================================================ */
+
+@theme {
+  /* --- Color --- */
+  --color-ink: #090f1f; /* Azul negro profundo */
+  --color-navy: #111a2e; /* Azul corporativo */
+  --color-navy-soft: #1b2540; /* Variante para bordes/superficies sobre azul */
+
+  --color-gold: #b9862d; /* Dorado principal — líneas, bordes, íconos */
+  --color-gold-light: #d7a94e; /* Dorado claro — solo sobre fondos oscuros */
+  --color-champagne: #eac978; /* Champaña — detalles sobre fondos oscuros */
+  --color-gold-deep: #8a5f16; /* Dorado profundo — texto dorado sobre fondos claros (contraste AA) */
+
+  --color-warm: #faf9f6; /* Blanco cálido */
+  --color-ivory: #f4f0e8; /* Marfil */
+  --color-line: #e4e3df; /* Gris claro — separadores */
+  --color-muted: #5f6169; /* Texto secundario (versión accesible del gris medio) */
+  --color-gray-mid: #777982; /* Gris medio — íconos y detalles no textuales */
+  --color-text: #22242a; /* Texto oscuro */
+
+  /* --- Tipografía --- */
+  --font-serif: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display: clamp(2.375rem, 1.55rem + 3.4vw, 4.125rem); /* 38 → 66 */
+  --text-display--line-height: 1.08;
+  --text-h2: clamp(1.9375rem, 1.55rem + 1.6vw, 2.75rem); /* 31 → 44 */
+  --text-h2--line-height: 1.14;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); /* 22 → 28 */
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* 17 → 19 */
+  --text-lead--line-height: 1.75;
+  --text-small: 0.9375rem; /* 15 */
+  --text-small--line-height: 1.6;
+  --text-eyebrow: 0.75rem; /* 12 */
+  --text-eyebrow--line-height: 1.4;
+
+  /* --- Otros --- */
+  --radius-card: 6px;
+  --shadow-soft: 0 1px 2px rgba(9, 15, 31, 0.04), 0 8px 24px -16px rgba(9, 15, 31, 0.16);
+  --shadow-lift: 0 2px 4px rgba(9, 15, 31, 0.05), 0 16px 32px -20px rgba(9, 15, 31, 0.24);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-warm);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-lead);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Foco visible y consistente en todo el sitio */
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-champagne);
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+}
+
+/* ============================================================
+   Utilidades de marca
+   ============================================================ */
+
+@utility container-page {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 22px;
+
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
+
+  @media (min-width: 1280px) {
+    padding-inline: 56px;
+  }
+}
+
+/* Degradado dorado — SOLO para detalles pequeños */
+@utility gold-gradient {
+  background-image: linear-gradient(135deg, #9c6a1c 0%, #d5a448 50%, #f0d181 100%);
+}
+
+@utility gold-gradient-text {
+  background-image: linear-gradient(135deg, #9c6a1c 0%, #b98a2c 50%, #8a5f16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Línea decorativa fina */
+@utility rule-gold {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background-image: linear-gradient(90deg, #9c6a1c 0%, #d5a448 60%, rgba(213, 164, 72, 0) 100%);
+}
+
+@utility section-y {
+  padding-block: 72px;
+
+  @media (min-width: 768px) {
+    padding-block: 104px;
+  }
+
+  @media (min-width: 1280px) {
+    padding-block: 128px;
+  }
+}
+
+/* Textura de monograma de fondo, muy baja opacidad */
+@utility monogram-texture {
+  background-image: url('/monograma-textura.svg');
+  background-repeat: no-repeat;
+  background-position: right -80px top 50%;
+  background-size: 520px auto;
+}
+
+/* ============================================================
+   Animaciones de entrada (discretas)
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Enlace con subrayado dorado animado
+   ============================================================ */
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-image: linear-gradient(90deg, #9c6a1c 0%, #d5a448 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[data-active='true']::after {
+  transform: scaleX(1);
+}
