@@ -6,6 +6,7 @@
   "description": "Boceto visual - Norly Villegas | D'Villegas Corporativo Law",
   "scripts": {
     "dev": "vite",
+    "logo": "python3 scripts/preparar-logo.py",
     "build": "vite build",
     "preview": "vite preview --host"
   },

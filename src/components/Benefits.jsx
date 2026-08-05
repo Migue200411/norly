@@ -1,6 +1,5 @@
 import { benefits } from '../config/content'
 import Icon from './ui/Icon'
-import Marker from './ui/Marker'
 import Reveal from './ui/Reveal'
 
 export default function Benefits() {
@@ -18,14 +17,16 @@ export default function Benefits() {
             </h2>
             <p className="mt-6 max-w-[46ch] text-lead text-muted">{benefits.lead}</p>
 
-            <div className="mt-9 rounded-[6px] border border-line bg-white px-6 py-5">
-              <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.2em] text-gray-mid">
-                {benefits.coverageLabel}
-              </p>
-              <div className="mt-3">
-                <Marker>{benefits.coverageValue.replace(/^\[|\]$/g, '')}</Marker>
+            {/* La cobertura se muestra únicamente cuando esté confirmada
+                (benefits.coverageConfirmed en src/config/content.js). */}
+            {benefits.coverageConfirmed && (
+              <div className="mt-9 rounded-[6px] border border-line bg-white px-6 py-5">
+                <p className="font-sans text-[10.5px] font-bold tracking-[0.2em] text-gray-mid uppercase">
+                  {benefits.coverageLabel}
+                </p>
+                <p className="mt-3 text-[15.5px] text-text">{benefits.coverageValue}</p>
               </div>
-            </div>
+            )}
           </Reveal>
 
           <ul className="grid gap-x-10 gap-y-0 sm:grid-cols-2">

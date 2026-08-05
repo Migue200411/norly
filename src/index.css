@@ -151,12 +151,19 @@
   }
 }
 
-/* Textura de monograma de fondo, muy baja opacidad */
+/* Textura de monograma de fondo, muy baja opacidad.
+   Primera capa: monograma oficial (lo genera  npm run logo ).
+   Segunda capa: reconstrucción de respaldo, visible solo si la
+   primera todavía no existe. */
 @utility monogram-texture {
-  background-image: url('/monograma-textura.svg');
-  background-repeat: no-repeat;
-  background-position: right -80px top 50%;
-  background-size: 520px auto;
+  background-image: url('/monograma-textura.png'), url('/monograma-textura.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    right -80px top 50%,
+    right -80px top 50%;
+  background-size:
+    520px auto,
+    520px auto;
 }
 
 /* ============================================================

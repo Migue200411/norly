@@ -12,25 +12,52 @@ export const brand = {
   professional: 'Norly Villegas',
   professionalRole: 'Abogada',
   professionalRoleLong: 'Abogada especialista',
-  /* Reemplazar por el archivo oficial cuando esté disponible. */
-  logoSrc: '/logo-dvillegas.svg',
-  monogramSrc: '/monograma.svg',
+
+  /* Texto alternativo único del logotipo. */
+  logoAlt: 'D’Villegas Corporativo Law — Norly Villegas, abogada',
+
+  /* Recursos generados por  npm run logo  a partir del archivo oficial
+     guardado en  public/logo-fuente.png  (ver scripts/preparar-logo.py).
+     Mientras no existan, el componente Logo muestra la reconstrucción
+     tipográfica de respaldo. */
+  logoSrc: '/logo-dvillegas-oficial.png',
+  logoSrcWebp: '/logo-dvillegas-oficial.webp',
+  monogramSrc: '/monograma-dvillegas-oficial.png',
+  monogramSrcWebp: '/monograma-dvillegas-oficial.webp',
 }
 
+/* Texto único para los datos que aún no están confirmados.
+   Se muestra en lugar de marcadores largos entre corchetes. */
+export const PENDIENTE = 'Por confirmar'
+
 export const contact = {
-  /* Dejar en cadena vacía mientras no esté confirmado:
-     los botones de WhatsApp llevarán a la sección de contacto
-     y mostrarán el marcador de pendiente. */
-  whatsappNumber: '', // Ej: '573001234567'
-  whatsappLabel: '[Confirmar número de WhatsApp]',
+  /* ==========================================================
+     NÚMERO DE WHATSAPP
+     ----------------------------------------------------------
+     Este es el ÚNICO lugar donde se configura. Formato
+     internacional, solo dígitos, sin +, espacios ni guiones:
+
+        whatsappNumber: '573001234567',
+
+     Mientras esté vacío:
+       - Todos los botones de WhatsApp llevan a #contacto.
+       - El formulario no simula un envío.
+     ========================================================== */
+  whatsappNumber: '573206054763',
+
   instagramHandle: '@NorlyVillegas',
   instagramUrl: 'https://www.instagram.com/NorlyVillegas',
-  email: '[Agregar correo profesional]',
+
+  /* Datos pendientes de confirmar con la abogada. */
+  whatsappLabel: '+57 320 605 4763',
+  email: PENDIENTE,
   emailHref: '', // Ej: 'contacto@dvillegas.co'
-  city: '[Agregar ciudad]',
-  hours: '[Agregar horarios de atención]',
-  modality: 'Virtual y presencial',
-  coverage: '[Confirmar alcance nacional]',
+  city: PENDIENTE,
+  hours: PENDIENTE,
+  coverage: PENDIENTE,
+
+  /* Datos confirmados. */
+  modality: 'Atención virtual y presencial',
 }
 
 /* Mensajes precargados de WhatsApp — sin datos confidenciales. */
@@ -59,6 +86,24 @@ export function whatsappUrl(key = 'general') {
 }
 
 export const whatsappIsConfigured = Boolean(contact.whatsappNumber)
+
+/**
+ * Enlace de WhatsApp para el formulario de contacto.
+ * Solo incluye lo que el visitante escribió: nada más.
+ * Devuelve null si el número profesional todavía no está configurado.
+ */
+export function whatsappFormUrl({ nombre, ciudad, area, descripcion }) {
+  if (!contact.whatsappNumber) return null
+  const texto = [
+    'Hola, doctora Norly. Quisiera solicitar información para agendar una consulta.',
+    '',
+    `Nombre: ${nombre}`,
+    `Ciudad: ${ciudad}`,
+    `Área de consulta: ${area}`,
+    `Descripción breve: ${descripcion}`,
+  ].join('\n')
+  return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(texto)}`
+}
 
 export const navLinks = [
   { label: 'Inicio', href: '#inicio' },

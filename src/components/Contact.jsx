@@ -1,9 +1,14 @@
 import { useState } from 'react'
 import { contactSection } from '../config/content'
-import { contact, whatsappUrl, whatsappIsConfigured } from '../config/site'
+import {
+  contact,
+  whatsappUrl,
+  whatsappFormUrl,
+  whatsappIsConfigured,
+  PENDIENTE,
+} from '../config/site'
 import Button from './ui/Button'
 import Icon from './ui/Icon'
-import Marker from './ui/Marker'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 
@@ -43,21 +48,10 @@ function Field({ label, htmlFor, error, hint, children, required }) {
   )
 }
 
-function InfoRow({ icon, label, value, pending, href, external }) {
-  const content = pending ? (
-    <Marker>{String(value).replace(/^\[|\]$/g, '')}</Marker>
-  ) : href ? (
-    <a
-      href={href}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
-      className="link-underline relative text-[16px] text-text hover:text-gold-deep"
-    >
-      {value}
-    </a>
-  ) : (
-    <span className="text-[16px] text-text">{value}</span>
-  )
+/* Fila de datos de contacto. Los valores pendientes se muestran con un
+   estilo sobrio, sin marcadores largos entre corchetes. */
+function InfoRow({ icon, label, value, href, external }) {
+  const pending = value === PENDIENTE
 
   return (
     <li className="flex gap-4 border-b border-line py-5 last:border-b-0">
@@ -65,26 +59,47 @@ function InfoRow({ icon, label, value, pending, href, external }) {
         <Icon name={icon} className="h-4.5 w-4.5" strokeWidth={1.1} />
       </span>
       <div>
-        <p className="font-sans text-[10.5px] font-bold uppercase tracking-[0.2em] text-gray-mid">
+        <p className="font-sans text-[10.5px] font-bold tracking-[0.2em] text-gray-mid uppercase">
           {label}
         </p>
-        <div className="mt-1.5">{content}</div>
+        <div className="mt-1.5">
+          {pending ? (
+            <span className="flex items-center gap-2 text-[15px] text-muted italic">
+              <span className="h-1 w-1 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+              {value}
+            </span>
+          ) : href ? (
+            <a
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              className="link-underline relative text-[16px] text-text hover:text-gold-deep"
+            >
+              {value}
+            </a>
+          ) : (
+            <span className="text-[16px] text-text">{value}</span>
+          )}
+        </div>
       </div>
     </li>
   )
 }
 
+const ESTADO_INICIAL = {
+  nombre: '',
+  whatsapp: '',
+  ciudad: '',
+  area: '',
+  descripcion: '',
+  consent: false,
+}
+
 export default function Contact() {
-  const [values, setValues] = useState({
-    nombre: '',
-    ciudad: '',
-    area: '',
-    modalidad: '',
-    descripcion: '',
-    consent: false,
-  })
+  const [values, setValues] = useState(ESTADO_INICIAL)
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  /* 'pendiente' = validó bien pero el número profesional aún no está configurado. */
+  const [estado, setEstado] = useState('formulario')
 
   const update = (key) => (event) => {
     const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
@@ -93,14 +108,19 @@ export default function Contact() {
   }
 
   const validate = () => {
+    const e = contactSection.errors
     const next = {}
-    if (values.nombre.trim().length < 2) next.nombre = 'Escriba su nombre.'
-    if (!values.ciudad.trim()) next.ciudad = 'Indique su ciudad.'
-    if (!values.area) next.area = 'Seleccione un área de consulta.'
-    if (!values.modalidad) next.modalidad = 'Seleccione una modalidad.'
-    if (values.descripcion.trim().length < 15)
-      next.descripcion = 'Describa brevemente su consulta (mínimo 15 caracteres).'
-    if (!values.consent) next.consent = 'Debe autorizar el tratamiento de datos para continuar.'
+    if (values.nombre.trim().length < 2) next.nombre = e.nombre
+
+    /* Acepta espacios, +, guiones y paréntesis. No exige formato colombiano. */
+    const digitos = values.whatsapp.replace(/\D/g, '')
+    if (!values.whatsapp.trim()) next.whatsapp = e.whatsappEmpty
+    else if (digitos.length < 7 || digitos.length > 15) next.whatsapp = e.whatsappInvalid
+
+    if (!values.ciudad.trim()) next.ciudad = e.ciudad
+    if (!values.area) next.area = e.area
+    if (values.descripcion.trim().length < 15) next.descripcion = e.descripcion
+    if (!values.consent) next.consent = e.consent
     return next
   }
 
@@ -109,11 +129,24 @@ export default function Contact() {
     const next = validate()
     setErrors(next)
     if (Object.keys(next).length > 0) {
-      const first = document.getElementById(Object.keys(next)[0])
-      first?.focus()
+      document.getElementById(Object.keys(next)[0])?.focus()
       return
     }
-    setSent(true)
+
+    /* Con número configurado: abre WhatsApp con el mensaje ya redactado.
+       Sin número: avisa que el envío todavía no está activo. */
+    const url = whatsappFormUrl({
+      nombre: values.nombre.trim(),
+      ciudad: values.ciudad.trim(),
+      area: values.area,
+      descripcion: values.descripcion.trim(),
+    })
+
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      return
+    }
+    setEstado('pendiente')
   }
 
   return (
@@ -130,31 +163,32 @@ export default function Contact() {
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           {/* Formulario */}
           <Reveal className="rounded-[6px] border border-line bg-white p-6 sm:p-9">
-            {sent ? (
+            {estado === 'pendiente' ? (
               <div role="status" className="flex flex-col items-start py-6">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/45 text-gold-deep">
-                  <Icon name="check" className="h-6 w-6" strokeWidth={1.3} />
+                <span className="flex h-12 w-12 items-center justify-center rounded-[6px] border border-gold/45 text-gold-deep">
+                  <Icon name="document" className="h-6 w-6" strokeWidth={1.2} />
                 </span>
-                <h3 className="mt-6 text-h3 text-ink">Solicitud registrada en el boceto</h3>
+                <h3 className="mt-6 text-h3 text-ink">{contactSection.pendingTitle}</h3>
                 <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-muted">
-                  Este formulario aún no está conectado a un servicio de envío. En la versión
-                  definitiva, la solicitud llegará al correo profesional que se confirme.
+                  {contactSection.pendingText}
                 </p>
-                <div className="mt-6">
-                  <Marker>Confirmar destino de las solicitudes del formulario</Marker>
-                </div>
                 <button
                   type="button"
-                  onClick={() => setSent(false)}
+                  onClick={() => setEstado('formulario')}
                   className="link-underline relative mt-8 min-h-11 text-[14.5px] font-semibold text-navy"
                 >
-                  Volver al formulario
+                  {contactSection.pendingBack}
                 </button>
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate className="space-y-6">
                 <div className="grid gap-6 sm:grid-cols-2">
-                  <Field label="Nombre" htmlFor="nombre" error={errors.nombre} required>
+                  <Field
+                    label="Nombre y apellido"
+                    htmlFor="nombre"
+                    error={errors.nombre}
+                    required
+                  >
                     <input
                       id="nombre"
                       name="nombre"
@@ -166,6 +200,30 @@ export default function Contact() {
                       aria-describedby={errors.nombre ? 'nombre-error' : undefined}
                       placeholder="Nombre y apellido"
                       className={`${fieldBase} ${errors.nombre ? 'border-[#9A2A2A]' : 'border-line'}`}
+                    />
+                  </Field>
+
+                  <Field
+                    label="Número de WhatsApp"
+                    htmlFor="whatsapp"
+                    error={errors.whatsapp}
+                    hint={contactSection.whatsappHint}
+                    required
+                  >
+                    <input
+                      id="whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      value={values.whatsapp}
+                      onChange={update('whatsapp')}
+                      aria-invalid={Boolean(errors.whatsapp)}
+                      aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined}
+                      placeholder="Ej. 300 123 4567"
+                      className={`${fieldBase} ${
+                        errors.whatsapp ? 'border-[#9A2A2A]' : 'border-line'
+                      }`}
                     />
                   </Field>
 
@@ -204,39 +262,13 @@ export default function Contact() {
                       ))}
                     </select>
                   </Field>
-
-                  <Field
-                    label="Modalidad preferida"
-                    htmlFor="modalidad"
-                    error={errors.modalidad}
-                    required
-                  >
-                    <select
-                      id="modalidad"
-                      name="modalidad"
-                      value={values.modalidad}
-                      onChange={update('modalidad')}
-                      aria-invalid={Boolean(errors.modalidad)}
-                      aria-describedby={errors.modalidad ? 'modalidad-error' : undefined}
-                      className={`${fieldBase} ${
-                        errors.modalidad ? 'border-[#9A2A2A]' : 'border-line'
-                      } ${values.modalidad ? 'text-text' : 'text-gray-mid'}`}
-                    >
-                      <option value="">Seleccione una modalidad</option>
-                      {contactSection.modalityOptions.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
                 </div>
 
                 <Field
                   label="Descripción breve"
                   htmlFor="descripcion"
                   error={errors.descripcion}
-                  hint="Una descripción general es suficiente. No incluya datos confidenciales."
+                  hint={contactSection.descriptionHint}
                   required
                 >
                   <textarea
@@ -300,13 +332,19 @@ export default function Contact() {
           {/* Datos de contacto */}
           <Reveal delay={120} className="flex flex-col gap-6">
             <div className="rounded-[6px] border border-line bg-white p-6 sm:p-8">
-              <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-navy">
+              <h3 className="font-sans text-[11px] font-bold tracking-[0.22em] text-navy uppercase">
                 Canales de atención
               </h3>
               <span className="rule-gold mt-4" aria-hidden="true" />
 
               <ul className="mt-4">
-                <InfoRow icon="whatsapp" label="WhatsApp" value={contact.whatsappLabel} pending />
+                <InfoRow
+                  icon="whatsapp"
+                  label="WhatsApp"
+                  value={contact.whatsappLabel}
+                  href={whatsappIsConfigured ? whatsappUrl('general') : undefined}
+                  external={whatsappIsConfigured}
+                />
                 <InfoRow
                   icon="instagram"
                   label="Instagram"
@@ -314,9 +352,9 @@ export default function Contact() {
                   href={contact.instagramUrl}
                   external
                 />
-                <InfoRow icon="mail" label="Correo" value={contact.email} pending />
-                <InfoRow icon="pin" label="Ciudad" value={contact.city} pending />
-                <InfoRow icon="clock" label="Horarios" value={contact.hours} pending />
+                <InfoRow icon="mail" label="Correo" value={contact.email} />
+                <InfoRow icon="pin" label="Ciudad" value={contact.city} />
+                <InfoRow icon="clock" label="Horarios" value={contact.hours} />
                 <InfoRow icon="screen" label="Modalidades" value={contact.modality} />
               </ul>
 

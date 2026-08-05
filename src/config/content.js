@@ -13,11 +13,11 @@ export const hero = {
   primaryCta: 'Solicitar orientación por WhatsApp',
   secondaryCta: 'Conocer los servicios',
   note: 'Cada situación requiere una evaluación individual.',
-  photoPlaceholder: 'Agregar fotografía profesional de Norly Villegas',
+  photoPlaceholder: 'Espacio para fotografía profesional',
   photoHint:
     'Plano medio · vestuario profesional · fondo neutro o despacho moderno · buena iluminación.',
   areas: ['Insolvencia', 'Derecho comercial', 'Sociedades', 'Conciliación extrajudicial'],
-  areasNote: 'Áreas de acompañamiento. [Confirmar listado definitivo]',
+  areasNote: 'Áreas de acompañamiento jurídico',
 }
 
 export const situations = {
@@ -111,7 +111,8 @@ export const services = {
       icon: 'shield',
     },
   ],
-  note: 'Confirmar alcance exacto de cada servicio antes de su publicación.',
+  /* Nota interna, no se muestra en la página:
+     confirmar el alcance exacto de cada servicio antes de su publicación. */
 }
 
 export const insolvency = {
@@ -122,7 +123,7 @@ export const insolvency = {
     'Cada caso es diferente. Por esta razón, es necesario realizar una evaluación individual antes de definir una ruta de actuación.',
   ],
   cta: 'Quiero recibir orientación sobre mis deudas',
-  note: 'El contenido de esta sección es informativo y debe ser revisado por la abogada antes de publicarse.',
+  note: 'Información general. Cada situación requiere una evaluación jurídica individual.',
 }
 
 export const about = {
@@ -134,12 +135,12 @@ export const about = {
     'Mi forma de trabajo busca comprender cada caso, explicar sus implicaciones de manera clara y presentar las alternativas que puedan evaluarse, sin generar expectativas que no correspondan con la realidad jurídica.',
     'Ofrezco atención virtual y presencial, de acuerdo con las características de cada consulta.',
   ],
-  photoPlaceholder: 'Agregar fotografía profesional',
+  photoPlaceholder: 'Espacio para retrato profesional',
   facts: [
-    { label: 'Años de experiencia', value: '[Información por confirmar]', pending: true },
-    { label: 'Formación', value: '[Confirmar instituciones y títulos]', pending: true },
-    { label: 'Atención presencial', value: '[Agregar ciudad]', pending: true },
-    { label: 'Cobertura', value: '[Confirmar alcance nacional]', pending: true },
+    { label: 'Años de experiencia', value: 'Por confirmar', pending: true },
+    { label: 'Formación', value: 'Información por completar', pending: true },
+    { label: 'Atención presencial', value: 'Ciudad por definir', pending: true },
+    { label: 'Cobertura', value: 'Alcance por definir', pending: true },
     { label: 'Modalidad', value: 'Virtual y presencial', pending: false },
     {
       label: 'Áreas',
@@ -225,8 +226,11 @@ export const benefits = {
       icon: 'route',
     },
   ],
+  /* Se mostrará cuando esté confirmado. Mientras 'coverageConfirmed' sea false,
+     el bloque de cobertura no se renderiza en la sección. */
+  coverageConfirmed: false,
   coverageLabel: 'Cobertura nacional',
-  coverageValue: '[Confirmar condiciones y alcance]',
+  coverageValue: '',
 }
 
 export const testimonials = {
@@ -248,7 +252,7 @@ export const faq = {
   items: [
     {
       q: '¿Qué es un procedimiento de insolvencia?',
-      a: 'De manera general, se trata de mecanismos previstos en la legislación para revisar de forma ordenada la situación de una persona o de un comerciante frente a sus obligaciones. Sus condiciones, requisitos y efectos dependen del tipo de procedimiento y de las características de cada caso, por lo que determinar si una situación puede enmarcarse en alguno de ellos requiere una evaluación individual. [Contenido general por revisar con la abogada]',
+      a: 'De manera general, se trata de mecanismos previstos en la legislación para revisar de forma ordenada la situación de una persona o de un comerciante frente a sus obligaciones. Sus condiciones, requisitos y efectos dependen del tipo de procedimiento y de las características de cada caso, por lo que determinar si una situación puede enmarcarse en alguno de ellos requiere una evaluación individual.',
     },
     {
       q: '¿Cómo puedo saber si existen alternativas para mi situación?',
@@ -256,11 +260,11 @@ export const faq = {
     },
     {
       q: '¿La asesoría puede realizarse virtualmente?',
-      a: 'Sí. Se ofrece atención virtual y presencial según las características de cada consulta. [Confirmar plataformas, duración y condiciones de la consulta virtual]',
+      a: 'Sí. Se ofrece atención virtual y presencial según las características de cada consulta y la disponibilidad.',
     },
     {
       q: '¿Puedo recibir atención desde otra ciudad?',
-      a: 'La atención virtual permite atender consultas desde distintas ciudades. El alcance de cada servicio depende del tipo de asunto. [Confirmar alcance territorial y condiciones]',
+      a: 'La modalidad virtual permite atender consultas desde diferentes ciudades. El alcance de otros servicios depende del tipo de asunto y debe confirmarse durante el contacto inicial.',
     },
     {
       q: '¿Cómo se agenda una consulta?',
@@ -276,10 +280,10 @@ export const faq = {
     },
     {
       q: '¿Cómo se define el valor de los servicios?',
-      a: 'Depende del tipo de asunto, su complejidad y el alcance del acompañamiento requerido. Las condiciones se informan de manera previa y clara. [Confirmar política de honorarios y forma de pago]',
+      a: 'El valor depende del tipo de asunto, su complejidad y el alcance del acompañamiento requerido. Las condiciones se informan antes de iniciar cualquier servicio.',
     },
   ],
-  note: 'Las respuestas publicadas deberán ser revisadas y aprobadas por la abogada.',
+  note: 'Las respuestas tienen carácter informativo y deben ser validadas antes de la publicación definitiva.',
 }
 
 export const finalCta = {
@@ -303,12 +307,31 @@ export const contactSection = {
     'Asesoría general',
     'Otro',
   ],
-  modalityOptions: ['Virtual', 'Presencial', 'Indiferente'],
   consentLabel:
     'Autorizo el tratamiento de mis datos personales con la finalidad de recibir respuesta a esta solicitud, conforme a la política de tratamiento de datos.',
   submitLabel: 'Solicitar información',
+  descriptionHint: 'Una descripción general es suficiente. No incluya datos confidenciales.',
+  whatsappHint: 'Es el medio por el que recibirá la respuesta.',
   privacyNote:
     'No solicitamos número de cédula, información bancaria, contraseñas, fotografías de documentos ni datos sensibles en el primer contacto.',
   disclaimer:
     'El envío de este formulario no crea automáticamente una relación profesional ni implica aceptación del caso.',
+
+  /* Aviso que se muestra al enviar mientras el número profesional de
+     WhatsApp no esté configurado en src/config/site.js */
+  pendingTitle: 'Formulario listo para la versión definitiva',
+  pendingText:
+    'El envío se activará cuando se confirme el número profesional de WhatsApp. En esta demostración no se ha transmitido ni almacenado ninguna información.',
+  pendingBack: 'Volver al formulario',
+
+  /* Errores de validación */
+  errors: {
+    nombre: 'Escriba su nombre y apellido.',
+    whatsappEmpty: 'Indique un número de WhatsApp.',
+    whatsappInvalid: 'Revise el número de WhatsApp ingresado.',
+    ciudad: 'Indique su ciudad.',
+    area: 'Seleccione un área de consulta.',
+    descripcion: 'Describa brevemente su consulta (mínimo 15 caracteres).',
+    consent: 'Debe autorizar el tratamiento de datos para continuar.',
+  },
 }

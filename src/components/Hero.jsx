@@ -24,7 +24,7 @@ function PhotoPlaceholder() {
           <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 text-gold-deep">
             <Icon name="person" className="h-7 w-7" strokeWidth={1} />
           </span>
-          <Marker>{hero.photoPlaceholder}</Marker>
+          <Marker plain>{hero.photoPlaceholder}</Marker>
           <p className="text-[13px] leading-relaxed text-muted">{hero.photoHint}</p>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { navLinks, whatsappUrl, whatsappIsConfigured, contact } from '../config/site'
+import { brand, navLinks, whatsappUrl, whatsappIsConfigured, contact } from '../config/site'
 import Logo from './ui/Logo'
 import Icon from './ui/Icon'
 import Button from './ui/Button'
@@ -71,19 +71,35 @@ export default function Header() {
         <div className="container-page flex h-full items-center justify-between gap-6">
           <a
             href="#inicio"
-            className="shrink-0 rounded-[4px] transition-opacity duration-300 hover:opacity-85"
+            aria-label={`${brand.logoAlt} — Ir al inicio`}
+            className="flex shrink-0 items-center gap-4 rounded-[4px] transition-opacity duration-300 hover:opacity-85"
           >
-            <span className="hidden sm:block">
-              <Logo className={scrolled ? 'scale-[0.94] origin-left' : ''} />
-            </span>
-            <span className="sm:hidden">
-              <Logo compact />
+            {/* Escritorio y tablet: lockup oficial completo */}
+            <Logo
+              className="hidden sm:flex"
+              imgClassName={`w-auto transition-[height] duration-400 ease-out ${
+                scrolled ? 'h-11 md:h-12' : 'h-12 md:h-14'
+              }`}
+            />
+            {/* Celular: monograma oficial + nombre */}
+            <Logo compact withWordmark className="sm:hidden" imgClassName="h-9 w-auto" />
+
+            {/* Relación marca ↔ profesional */}
+            <span
+              className={`hidden shrink-0 border-l border-line pl-4 leading-none 2xl:block ${
+                scrolled ? '2xl:hidden' : ''
+              }`}
+            >
+              <span className="block font-serif text-[17px] text-navy">{brand.professional}</span>
+              <span className="mt-1.5 block font-sans text-[9px] font-semibold tracking-[0.22em] text-gold-deep uppercase">
+                {brand.professionalRoleLong}
+              </span>
             </span>
           </a>
 
           {/* Navegación de escritorio */}
           <nav aria-label="Principal" className="hidden xl:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-6 2xl:gap-8">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -146,7 +162,7 @@ export default function Header() {
           }`}
         >
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <Logo compact />
+            <Logo compact withWordmark imgClassName="h-9 w-auto" />
             <button
               type="button"
               onClick={() => setOpen(false)}

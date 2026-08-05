@@ -3,9 +3,9 @@
 Boceto visual de la página de inicio para **Norly Villegas · Abogada** bajo la marca
 **D’Villegas Corporativo Law**.
 
-> Este es un **boceto de presentación**. Todos los textos son provisionales y la información
-> entre corchetes está pendiente de confirmación por parte de la abogada. No contiene datos,
-> credenciales, cifras, testimonios ni afirmaciones jurídicas inventadas.
+> Este es un **boceto de presentación**. Todos los textos son provisionales y están sujetos a
+> revisión de la abogada. No contiene datos, credenciales, cifras, testimonios ni afirmaciones
+> jurídicas inventadas: donde falta información se indica «Por confirmar».
 
 ## Cómo verlo
 
@@ -34,32 +34,61 @@ En `src/config/site.js`, poner el número en formato internacional sin signos:
 whatsappNumber: '573001234567',
 ```
 
-Mientras esté vacío, todos los botones de WhatsApp llevan a la sección de contacto y muestran
-el marcador `[Confirmar número de WhatsApp]`. Al completarlo, los botones pasan a abrir
-`wa.me` con el mensaje precargado que corresponde a cada sección.
+Mientras esté vacío:
 
-### Sustituir el logotipo
+- Los ~12 botones de WhatsApp del sitio llevan suavemente a `#contacto`, sin enlaces inválidos
+  ni pestañas en blanco.
+- El formulario valida normalmente, pero al enviar avisa que el envío se activará al confirmar
+  el número. **No muestra ningún mensaje de «enviado» o «registrado».**
 
-El logotipo oficial **no está incorporado**: el que se ve es una reconstrucción provisional
-hecha con la tipografía del sistema, que respeta la estructura descrita de la marca
-(monograma D’V + wordmark + bajada «CORPORATIVO LAW»).
+Al completarlo, los botones abren `wa.me` con el mensaje precargado de cada sección, y el
+formulario abre WhatsApp con nombre, ciudad, área y descripción ya redactados.
 
-Para poner el archivo real:
+### Integrar el logotipo oficial  ← paso pendiente
 
-1. Copiar el SVG a `public/logo-dvillegas.svg` y la versión en blanco a
-   `public/logo-dvillegas-blanco.svg`.
-2. Seguir las instrucciones del bloque de comentarios al inicio de
-   `src/components/ui/Logo.jsx` (cambiar el componente por un `<img>`, sin deformar la
-   proporción original).
+El logo oficial se integra con un solo comando, sin editar código:
 
-También hay que reemplazar `public/monograma.svg` (favicon), `public/monograma-textura.svg`
-(textura de fondo de las secciones azules) y `public/og-image.svg` (imagen para redes).
+```bash
+cp /ruta/al/logo-oficial.png public/logo-fuente.png
+npm run logo
+```
+
+`scripts/preparar-logo.py` (Pillow) toma ese archivo y, sin rediseñar nada ni
+deformar proporciones, genera en `public/`:
+
+| Archivo                                    | Uso                                          |
+| ------------------------------------------ | -------------------------------------------- |
+| `logo-dvillegas-oficial.png` / `.webp`     | Encabezado (escritorio) y pie de página      |
+| `monograma-dvillegas-oficial.png` / `.webp`| Encabezado móvil y menú lateral              |
+| `monograma-textura.png`                    | Textura de fondo de las secciones azules     |
+| `og-image.png`                             | Imagen para redes sociales (1200×630)        |
+| `favicon.png`                              | Icono del navegador                          |
+
+Lo único que hace sobre la imagen es recortar el espacio blanco exterior y
+escalar de forma proporcional. No cambia colores, no aplica sombras ni brillos.
+
+Mientras esos archivos no existan, el componente
+[Logo.jsx](src/components/ui/Logo.jsx) muestra una reconstrucción tipográfica de
+respaldo, para que el sitio nunca aparezca sin marca. En cuanto se ejecuta
+`npm run logo`, el logo oficial se toma automáticamente: no hay que tocar
+ningún componente.
+
+Después de ejecutarlo, cambiar el favicon en `index.html`:
+
+```html
+<link rel="icon" type="image/png" href="/favicon.png" />
+```
+
+**Contraste en el pie de página:** el wordmark del logo es azul oscuro, así que
+sobre el fondo azul del pie se coloca sobre una superficie marfil discreta en
+lugar de recolorearlo. Sobre los fondos claros se aplica `mix-blend-multiply`,
+que hace desaparecer el blanco del archivo sin alterar el azul ni el dorado.
 
 ### Fotografías
 
-Los dos espacios de fotografía (portada y sección «Sobre mí») son marcadores. Al recibir las
-imágenes, reemplazar `PhotoPlaceholder` en `src/components/Hero.jsx` y `AboutPhoto` en
-`src/components/About.jsx` por un `<img>` con `alt` descriptivo, formato WebP/AVIF y
+Los dos espacios de fotografía (portada y sección «Sobre mí») están reservados y marcados. Al
+recibir las imágenes, reemplazar `PhotoPlaceholder` en `src/components/Hero.jsx` y `AboutPhoto`
+en `src/components/About.jsx` por un `<img>` con `alt` descriptivo, formato WebP/AVIF y
 `loading="lazy"` (la de la portada, `loading="eager"` + `fetchpriority="high"`).
 
 ## Componentes
@@ -74,15 +103,25 @@ src/components/
   About.jsx             Sobre Norly Villegas
   Process.jsx           Metodología de atención (6 pasos)
   Benefits.jsx          Razones para consultar
-  Testimonials.jsx      Espacios de testimonio (sin contenido inventado)
+  Testimonials.jsx      OCULTO — sin testimonios autorizados todavía
   FAQ.jsx               Acordeón de preguntas frecuentes
   FinalCTA.jsx          Llamado final (fondo azul)
   Contact.jsx           Formulario con validación + datos de contacto
   Footer.jsx            Pie de página + nota legal + año dinámico
   WhatsAppButton.jsx    Botón flotante + barra inferior en celular
-  DraftBanner.jsx       Aviso de boceto (eliminar antes de publicar)
+  DraftBanner.jsx       OCULTO — aviso interno de boceto
   ui/                   Logo, Button, Icon, Marker, Reveal, SectionHeading
 ```
+
+## Secciones ocultas durante la presentación
+
+Ninguno de los dos componentes fue borrado. Para reactivarlos, editar
+[src/App.jsx](src/App.jsx):
+
+| Componente       | Cómo reactivarlo                                                     |
+| ---------------- | -------------------------------------------------------------------- |
+| `<Testimonials />` | Importarlo y colocarlo entre `<Benefits />` y `<FAQ />`, cuando existan testimonios autorizados. |
+| `<DraftBanner />`  | Importarlo y colocarlo al final del fragmento, después de `<WhatsAppButton />`. |
 
 ## Notas de accesibilidad
 
@@ -98,14 +137,17 @@ src/components/
 ## Pendientes antes de publicar
 
 - [ ] Confirmar y revisar todos los textos jurídicos con la abogada.
-- [ ] Reemplazar el logotipo, el monograma y la imagen Open Graph por los archivos oficiales.
+- [ ] Ejecutar `npm run logo` con el archivo oficial (ver arriba).
+- [ ] Configurar `whatsappNumber` en `src/config/site.js`.
 - [ ] Agregar las fotografías profesionales.
-- [ ] Completar los datos marcados entre corchetes (WhatsApp, ciudad, horarios, correo,
-      formación, años de experiencia, alcance, honorarios).
-- [ ] Redactar aviso de privacidad, política de tratamiento de datos y términos de uso.
-- [ ] Conectar el formulario a un servicio de envío.
-- [ ] Añadir los testimonios autorizados o retirar la sección.
+- [ ] Completar en `src/config/site.js`: correo, ciudad, horarios, alcance.
+- [ ] Completar en `src/config/content.js` → `about.facts`: años de experiencia, formación,
+      ciudad de atención, cobertura.
+- [ ] Definir `benefits.coverageConfirmed: true` y su texto cuando se confirme la cobertura.
+- [ ] Redactar aviso de privacidad, política de tratamiento de datos y términos de uso, y
+      apuntar `legalLinks` a esas páginas.
+- [ ] Añadir los testimonios autorizados y reactivar `<Testimonials />`, o dejar la sección fuera.
 - [ ] Quitar `<meta name="robots" content="noindex, nofollow">` de `index.html`.
-- [ ] Eliminar `DraftBanner` de `src/App.jsx`.
 - [ ] Confirmar la ciudad antes de incluirla en el SEO y en los datos estructurados.
+- [ ] Revisar y aprobar todas las respuestas de preguntas frecuentes.
 ```

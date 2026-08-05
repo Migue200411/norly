@@ -1,7 +1,6 @@
 import { services } from '../config/content'
 import { whatsappUrl, whatsappIsConfigured } from '../config/site'
 import Icon from './ui/Icon'
-import Marker from './ui/Marker'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 
@@ -64,10 +63,6 @@ export default function Services() {
             <ServiceCard key={item.number} item={item} index={index} />
           ))}
         </div>
-
-        <Reveal className="mt-10">
-          <Marker>{services.note}</Marker>
-        </Reveal>
       </div>
     </section>
   )

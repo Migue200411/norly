@@ -20,7 +20,7 @@ function AboutPhoto() {
           <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 text-gold-deep">
             <Icon name="person" className="h-7 w-7" strokeWidth={1} />
           </span>
-          <Marker>{about.photoPlaceholder}</Marker>
+          <Marker plain>{about.photoPlaceholder}</Marker>
           <p className="text-[13px] leading-relaxed text-muted">
             Retrato vertical, fondo sobrio, iluminación natural.
           </p>
@@ -72,7 +72,13 @@ export default function About() {
                     </dt>
                     <dd className="mt-2.5">
                       {fact.pending ? (
-                        <Marker>{fact.value.replace(/^\[|\]$/g, '')}</Marker>
+                        <span className="flex items-center gap-2 text-[15px] leading-snug text-muted italic">
+                          <span
+                            className="h-1 w-1 shrink-0 rotate-45 bg-gold"
+                            aria-hidden="true"
+                          />
+                          {fact.value}
+                        </span>
                       ) : (
                         <span className="text-[15.5px] leading-snug text-text">{fact.value}</span>
                       )}

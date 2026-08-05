@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { whatsappUrl, whatsappIsConfigured, contact } from '../config/site'
+import { whatsappUrl, whatsappIsConfigured } from '../config/site'
 import Icon from './ui/Icon'
 
 export default function WhatsAppButton() {
   const [scrolled, setScrolled] = useState(false)
-  const [nearFooter, setNearFooter] = useState(false)
+  const [enZonaConBoton, setEnZonaConBoton] = useState(false)
   const [barDismissed, setBarDismissed] = useState(false)
 
   useEffect(() => {
@@ -14,19 +14,31 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  /* No superponerse con el pie de página */
+  /* Se oculta donde ya hay un botón de WhatsApp a la vista, para no
+     superponerse con el formulario de contacto ni con el pie de página. */
   useEffect(() => {
-    const footer = document.querySelector('footer')
-    if (!footer || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(
-      ([entry]) => setNearFooter(entry.isIntersecting),
-      { rootMargin: '0px 0px -20% 0px' },
+    if (typeof IntersectionObserver === 'undefined') return
+    const zonas = [document.querySelector('#contacto'), document.querySelector('footer')].filter(
+      Boolean,
     )
-    observer.observe(footer)
+    if (!zonas.length) return
+
+    const visibles = new Set()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibles.add(entry.target)
+          else visibles.delete(entry.target)
+        })
+        setEnZonaConBoton(visibles.size > 0)
+      },
+      { rootMargin: '0px 0px -25% 0px' },
+    )
+    zonas.forEach((zona) => observer.observe(zona))
     return () => observer.disconnect()
   }, [])
 
-  const showBar = scrolled && !barDismissed && !nearFooter
+  const showBar = scrolled && !barDismissed && !enZonaConBoton
   const linkProps = {
     href: whatsappUrl('general'),
     target: whatsappIsConfigured ? '_blank' : undefined,
@@ -41,10 +53,10 @@ export default function WhatsAppButton() {
         aria-label={
           whatsappIsConfigured
             ? 'Solicitar orientación por WhatsApp'
-            : `Solicitar orientación por WhatsApp — ${contact.whatsappLabel}`
+            : 'Solicitar orientación — ir a la sección de contacto'
         }
         className={`group fixed right-5 bottom-5 z-40 hidden items-center gap-0 overflow-hidden rounded-full border border-navy/12 bg-navy text-warm shadow-[0_10px_30px_-12px_rgba(9,15,31,0.55)] transition-all duration-400 ease-out hover:border-gold hover:bg-ink md:right-7 md:bottom-7 md:flex ${
-          nearFooter ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'
+          enZonaConBoton ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'
         }`}
       >
         <span className="flex h-14 w-14 shrink-0 items-center justify-center">
@@ -62,9 +74,13 @@ export default function WhatsAppButton() {
       {/* Botón flotante compacto en celular (cuando la barra está cerrada) */}
       <a
         {...linkProps}
-        aria-label="Solicitar orientación por WhatsApp"
+        aria-label={
+          whatsappIsConfigured
+            ? 'Solicitar orientación por WhatsApp'
+            : 'Solicitar orientación — ir a la sección de contacto'
+        }
         className={`fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-navy/12 bg-navy text-warm shadow-[0_10px_30px_-12px_rgba(9,15,31,0.55)] transition-all duration-400 ease-out md:hidden ${
-          showBar || nearFooter
+          showBar || enZonaConBoton
             ? 'pointer-events-none translate-y-3 opacity-0'
             : 'translate-y-0 opacity-100'
         }`}
