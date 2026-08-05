@@ -105,12 +105,32 @@ export function whatsappFormUrl({ nombre, ciudad, area, descripcion }) {
   return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(texto)}`
 }
 
+/* Etiquetas cortas para que el menú de escritorio quepa en una sola línea.
+   - label      → menú de escritorio
+   - labelLong  → menú móvil, donde hay espacio
+   - ariaLabel  → nombre accesible; siempre contiene el texto visible
+                  (WCAG 2.5.3 «Label in Name»), para no romper el control por voz. */
 export const navLinks = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },
-  { label: 'Sobre mí', href: '#sobre-mi' },
-  { label: 'Cómo puedo ayudarte', href: '#proceso' },
-  { label: 'Preguntas frecuentes', href: '#preguntas-frecuentes' },
+  {
+    label: 'Perfil',
+    labelLong: 'Sobre mí',
+    href: '#sobre-mi',
+    ariaLabel: 'Perfil profesional',
+  },
+  {
+    label: 'Atención',
+    labelLong: 'Cómo puedo ayudarte',
+    href: '#proceso',
+    ariaLabel: 'Atención: cómo puedo ayudarte',
+  },
+  {
+    label: 'Preguntas',
+    labelLong: 'Preguntas frecuentes',
+    href: '#preguntas-frecuentes',
+    ariaLabel: 'Preguntas frecuentes',
+  },
   { label: 'Contacto', href: '#contacto' },
 ]
 

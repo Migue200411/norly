@@ -25,6 +25,7 @@ npm run preview  # sirve dist/
 | Mensajes precargados de WhatsApp                        | `src/config/site.js`       |
 | Todos los textos de las secciones                       | `src/config/content.js`    |
 | Colores, tipografías, escalas, animaciones              | `src/index.css` (`@theme`) |
+| Punto de quiebre del menú (`--breakpoint-menu`)         | `src/index.css` (`@theme`) |
 
 ### Activar WhatsApp
 
@@ -90,6 +91,45 @@ Los dos espacios de fotografía (portada y sección «Sobre mí») están reserv
 recibir las imágenes, reemplazar `PhotoPlaceholder` en `src/components/Hero.jsx` y `AboutPhoto`
 en `src/components/About.jsx` por un `<img>` con `alt` descriptivo, formato WebP/AVIF y
 `loading="lazy"` (la de la portada, `loading="eager"` + `fetchpriority="high"`).
+
+## Portada y encabezado
+
+**Encabezado.** 78 px en escritorio y 74 px en celular; al desplazarse baja a 64 px. El menú usa
+etiquetas cortas (Inicio · Servicios · Perfil · Atención · Preguntas · Contacto) con
+`whitespace-nowrap`, de modo que nunca se parte en dos líneas. Por debajo de **1120 px**
+(`--breakpoint-menu: 70rem` en `src/index.css`) se cambia al menú hamburguesa antes de que los
+enlaces se apretujen. Cada etiqueta corta conserva su nombre completo: `labelLong` para el menú
+móvil y `ariaLabel` para lectores de pantalla, siempre conteniendo el texto visible (WCAG 2.5.3).
+
+**Fondo dividido.** Desde 1024 px la portada tiene un bloque azul corporativo (`#111A2E`) que
+ocupa el 36 % derecho y llega al borde de la pantalla, con un filete dorado vertical en el corte.
+La rejilla es `64fr / 36fr` y la tarjeta de fotografía lleva `-ml-10`, así que sobresale hacia la
+zona clara y genera profundidad. En celular no hay fondo dividido: solo un rectángulo azul
+discreto como acento de esquina detrás de la tarjeta.
+
+**Título.** Máximo 62 px (`--text-display`), altura de línea 1.04. Los saltos de línea se
+controlan desde `hero.titleLines` en `src/config/content.js` y solo se aplican a partir de
+1280 px, donde el título queda en tres líneas. Por debajo se recompone de forma natural.
+
+**Franja de áreas.** Bloque azul de 103 px en escritorio que cierra la portada, con rombos
+dorados como separadores. En celular pasa a dos columnas con viñetas doradas.
+
+## Vistas previas
+
+La carpeta [vistas/](vistas/) tiene capturas de la portada en escritorio (1440), tablet (768) y
+celular (390), generadas con el proyecto compilado.
+
+Medidas verificadas en los siete tamaños solicitados, sin desborde horizontal en ninguno:
+
+| Ancho | Encabezado | Título          | Franja de áreas |
+| ----- | ---------- | --------------- | --------------- |
+| 1440  | 78 px      | 62 px, 3 líneas | 103 px          |
+| 1280  | 78 px      | 62 px, 3 líneas | 103 px          |
+| 1024  | 78 px      | 60 px, 4 líneas | 103 px          |
+| 768   | 78 px      | 51 px, 3 líneas | 140 px          |
+| 430   | 74 px      | 39 px, 4 líneas | 152 px          |
+| 390   | 74 px      | 38 px, 4 líneas | 174 px          |
+| 360   | 74 px      | 38 px, 4 líneas | 174 px          |
 
 ## Componentes
 

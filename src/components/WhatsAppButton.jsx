@@ -55,7 +55,7 @@ export default function WhatsAppButton() {
             ? 'Solicitar orientación por WhatsApp'
             : 'Solicitar orientación — ir a la sección de contacto'
         }
-        className={`group fixed right-5 bottom-5 z-40 hidden items-center gap-0 overflow-hidden rounded-full border border-navy/12 bg-navy text-warm shadow-[0_10px_30px_-12px_rgba(9,15,31,0.55)] transition-all duration-400 ease-out hover:border-gold hover:bg-ink md:right-7 md:bottom-7 md:flex ${
+        className={`group fixed right-5 bottom-5 z-40 hidden items-center gap-0 overflow-hidden rounded-full border border-gold/45 bg-navy text-warm shadow-[0_10px_30px_-12px_rgba(9,15,31,0.55)] transition-all duration-400 ease-out hover:border-gold hover:bg-ink md:right-7 md:bottom-7 md:flex ${
           enZonaConBoton ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'
         }`}
       >
@@ -79,7 +79,7 @@ export default function WhatsAppButton() {
             ? 'Solicitar orientación por WhatsApp'
             : 'Solicitar orientación — ir a la sección de contacto'
         }
-        className={`fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-navy/12 bg-navy text-warm shadow-[0_10px_30px_-12px_rgba(9,15,31,0.55)] transition-all duration-400 ease-out md:hidden ${
+        className={`fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-gold/45 bg-navy text-warm shadow-[0_10px_30px_-12px_rgba(9,15,31,0.55)] transition-all duration-400 ease-out md:hidden ${
           showBar || enZonaConBoton
             ? 'pointer-events-none translate-y-3 opacity-0'
             : 'translate-y-0 opacity-100'

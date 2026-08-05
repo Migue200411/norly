@@ -64,49 +64,38 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-[height,background-color,border-color,box-shadow] duration-400 ease-out ${
           scrolled
-            ? 'h-17 border-line/90 bg-warm/88 shadow-[0_1px_20px_-14px_rgba(9,15,31,0.45)] backdrop-blur-md'
-            : 'h-[74px] border-transparent bg-warm/70 backdrop-blur-sm md:h-[82px]'
+            ? 'h-16 border-line/90 bg-warm/90 shadow-[0_1px_20px_-14px_rgba(9,15,31,0.45)] backdrop-blur-md'
+            : 'h-[74px] border-transparent bg-warm/75 backdrop-blur-sm md:h-[78px]'
         }`}
       >
         <div className="container-page flex h-full items-center justify-between gap-6">
           <a
             href="#inicio"
             aria-label={`${brand.logoAlt} — Ir al inicio`}
-            className="flex shrink-0 items-center gap-4 rounded-[4px] transition-opacity duration-300 hover:opacity-85"
+            className="flex shrink-0 items-center rounded-[4px] transition-opacity duration-300 hover:opacity-85"
           >
             {/* Escritorio y tablet: lockup oficial completo */}
             <Logo
               className="hidden sm:flex"
               imgClassName={`w-auto transition-[height] duration-400 ease-out ${
-                scrolled ? 'h-11 md:h-12' : 'h-12 md:h-14'
+                scrolled ? 'h-11' : 'h-12 md:h-13'
               }`}
             />
             {/* Celular: monograma oficial + nombre */}
             <Logo compact withWordmark className="sm:hidden" imgClassName="h-9 w-auto" />
-
-            {/* Relación marca ↔ profesional */}
-            <span
-              className={`hidden shrink-0 border-l border-line pl-4 leading-none 2xl:block ${
-                scrolled ? '2xl:hidden' : ''
-              }`}
-            >
-              <span className="block font-serif text-[17px] text-navy">{brand.professional}</span>
-              <span className="mt-1.5 block font-sans text-[9px] font-semibold tracking-[0.22em] text-gold-deep uppercase">
-                {brand.professionalRoleLong}
-              </span>
-            </span>
           </a>
 
           {/* Navegación de escritorio */}
-          <nav aria-label="Principal" className="hidden xl:block">
-            <ul className="flex items-center gap-6 2xl:gap-8">
+          <nav aria-label="Principal" className="hidden menu:block">
+            <ul className="flex items-center gap-7 xl:gap-9">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     data-active={active === link.href}
                     aria-current={active === link.href ? 'page' : undefined}
-                    className="link-underline relative py-2 text-[14.5px] font-medium text-text/80 transition-colors duration-300 hover:text-navy data-[active=true]:text-navy"
+                    aria-label={link.ariaLabel}
+                    className="link-underline relative py-2 text-[14.5px] font-medium whitespace-nowrap text-text/80 transition-colors duration-300 hover:text-navy data-[active=true]:text-navy"
                   >
                     {link.label}
                   </a>
@@ -115,7 +104,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-4 xl:flex">
+          <div className="hidden shrink-0 items-center gap-4 menu:flex">
             <Button
               href={whatsappUrl('general')}
               target={whatsappIsConfigured ? '_blank' : undefined}
@@ -133,7 +122,7 @@ export default function Header() {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="menu-movil"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] border border-navy/15 text-navy transition-colors duration-300 hover:border-gold xl:hidden"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[6px] border border-navy/15 text-navy transition-colors duration-300 hover:border-gold menu:hidden"
           >
             <span className="sr-only">Abrir menú de navegación</span>
             <Icon name="menu" className="h-6 w-6" strokeWidth={1.4} />
@@ -143,7 +132,7 @@ export default function Header() {
 
       {/* Panel lateral móvil */}
       <div
-        className={`fixed inset-0 z-60 xl:hidden ${open ? '' : 'pointer-events-none'}`}
+        className={`fixed inset-0 z-60 menu:hidden ${open ? '' : 'pointer-events-none'}`}
         aria-hidden={!open}
       >
         <div
@@ -182,7 +171,7 @@ export default function Header() {
                     onClick={() => setOpen(false)}
                     className="flex min-h-14 items-center justify-between gap-4 font-serif text-[22px] text-ink transition-colors duration-300 hover:text-gold-deep"
                   >
-                    {link.label}
+                    {link.labelLong ?? link.label}
                     <Icon name="arrowRight" className="h-4 w-4 text-gold" />
                   </a>
                 </li>

@@ -8,7 +8,14 @@
 
 export const hero = {
   eyebrow: 'Asesoría jurídica estratégica',
-  title: 'Orientación jurídica clara para proteger sus intereses y tomar mejores decisiones.',
+  title: 'Orientación jurídica para proteger sus intereses y tomar mejores decisiones.',
+  /* Mismo texto, dividido para controlar los saltos de línea en escritorio.
+     En pantallas menores se recompone de forma natural. */
+  titleLines: [
+    'Orientación jurídica',
+    'para proteger sus intereses',
+    'y tomar mejores decisiones.',
+  ],
   lead: 'Acompañamiento jurídico en asuntos relacionados con insolvencia, derecho comercial, sociedades y conciliación, mediante una atención profesional, personalizada y estratégica.',
   primaryCta: 'Solicitar orientación por WhatsApp',
   secondaryCta: 'Conocer los servicios',

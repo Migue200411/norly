@@ -7,10 +7,10 @@ const base =
 const variants = {
   /* Fondo azul oscuro sobre fondos claros */
   primary:
-    'border-navy bg-navy text-warm hover:border-gold hover:bg-ink hover:shadow-[0_0_0_1px_rgba(185,134,45,0.55)]',
+    'border-navy bg-navy text-warm hover:-translate-y-0.5 hover:border-gold hover:bg-ink hover:shadow-[0_6px_18px_-8px_rgba(9,15,31,0.45)]',
   /* Contorno sobre fondos claros */
   outline:
-    'border-navy/25 bg-transparent text-navy hover:border-gold hover:bg-white/60 hover:text-ink',
+    'border-navy/30 bg-transparent text-navy hover:-translate-y-0.5 hover:border-gold hover:bg-white/70 hover:text-navy',
   /* Botón claro para secciones azul oscuro */
   light:
     'border-warm bg-warm text-navy hover:border-champagne hover:bg-ivory hover:shadow-[0_0_0_1px_rgba(234,201,120,0.6)]',
